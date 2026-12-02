@@ -18,6 +18,29 @@
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/running-service-dark.png">
+    <img src="docs/screenshots/running-service.png" alt="Portside's main window with a running Vite service selected: the project and port in the sidebar, live CPU, GPU, memory and uptime tiles, a Wi-Fi share card, and the service's address, process and folder" width="100%">
+  </picture>
+</p>
+
+<p align="center"><sub>A running service: live CPU, memory and uptime, a Wi-Fi share link, and one Open button.</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/project-ports.png" alt="Portside showing one Website project with two ports, 5173 and 8787, collapsed into a single sidebar row and listed together in the detail pane" width="100%">
+</p>
+
+<p align="center"><sub>A project that opens several ports folds into one row; its pane lists every port it holds.</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/ready-to-start.png" alt="Portside showing the Skyward project ready to start, its ./start.sh command, and the Start server button" width="100%">
+</p>
+
+<p align="center"><sub>Projects that are not running yet show the exact command Portside will run.</sub></p>
+
 ## What It Is
 
 You start a dev server, forget which terminal it is in, and later need to know what
@@ -299,6 +322,7 @@ Sources/
                               Settings, DesignSystem
     Resources/icon-1024.png
 Tests/NodeSupportTests/       version ranges, requirement detection, catalog choice
+docs/screenshots/             app renders used in this README
 Scripts/make-icon.swift       regenerates the source icon
 build.sh
 install.sh
