@@ -237,7 +237,7 @@ Outputs in `dist/`:
 
 ```
 dist/Portside.app
-dist/Portside-1.5.2.zip
+dist/Portside-X.Y.Z.zip
 dist/install.sh
 dist/SHA256SUMS
 ```
@@ -262,7 +262,7 @@ Every build ends with `codesign --verify --deep --strict` and prints the result.
 ./dist/install.sh --no-launch
 ```
 
-Pointing it at the local zip also works: `./dist/install.sh ./dist/Portside-1.5.2.zip`.
+Pointing it at the local zip also works: `./dist/install.sh ./dist/Portside-X.Y.Z.zip`.
 
 ### Publishing a Release
 
