@@ -40,7 +40,7 @@ Portside answers that in one window — and starts the services you have not lau
 The mapping comes from the kernel through `libproc`, not from parsing `lsof`, so a refresh costs milliseconds rather than a subprocess.
 
 - No external dependencies — no Homebrew, Sparkle, or helper binaries.
-- A 2.3 MB download, universal for Apple silicon and Intel.
+- A 2.4 MB download, universal for Apple silicon and Intel.
 - No telemetry, analytics, or accounts.
 - No special permissions: no Accessibility, Screen Recording, or Full Disk Access.
 
@@ -48,7 +48,7 @@ The mapping comes from the kernel through `libproc`, not from parsing `lsof`, so
 
 ### Find
 
-- **Project attribution** — a socket is resolved to the repository it was launched from, not just to `node`. A Git repository is one project: internal packages are not listed as separate startable rows.
+- **Project attribution** — a socket resolves to the repository it was launched from, not just to `node`. A Git repository is one project: internal packages are not listed separately.
 - **Framework detection** — Next.js, Nuxt, Vite, Astro, Svelte, React, Expo, Node, Deno, Rust, Python, Go, Ruby, Swift, Java, PHP.
 - **Live health** — a TCP connect plus an HTTP `HEAD` on every refresh: responding, not accepting, or unreachable.
 - **Filtering** — search by project, port, process, or path. System daemons are hidden by default.
@@ -57,23 +57,30 @@ The mapping comes from the kernel through `libproc`, not from parsing `lsof`, so
 
 - **One-click start** — runs each project's own `dev` or `start` script and logs the output. A repository can name its own entry point with an executable `run.sh`, `start.sh`, `dev.sh`, or `serve.sh`.
 - **Your shell's PATH** — servers run through your login shell, so bun, pnpm, and nvm's node are found. A lock file only selects a package manager that is installed.
-- **Node on demand** — when a project needs a version this Mac does not have, Portside asks before downloading the official build, verifies its SHA-256, and runs that project with it. The system Node is never changed.
+- **Node on demand** — when a project needs a version this Mac lacks, Portside asks before downloading the official build, verifies its SHA-256, and runs that project with it. The system Node is never changed.
 - **One-click stop** — SIGTERM, then SIGKILL after two seconds. Confirmed first, and guarded against init and Portside itself.
 
-### Watch and Share
+### Monitor
 
 - **Live CPU and GPU** — per-project CPU sampled every second with a sparkline, plus a whole-Mac GPU meter. macOS does not publish GPU time per process.
 - **Memory and uptime** — resident footprint (what Activity Monitor calls Memory) and how long the process has been up.
 - **One row per project** — a project that opens a dozen sockets folds into one row with combined CPU and memory. Open it to see every port it holds.
+
+### Share and Open
+
 - **Share links** — a random link and QR code for any running service, proxied so servers bound to `127.0.0.1` still work on a phone.
 - **Open and copy** — open in your browser of choice, copy the URL, or reveal the folder. Open marks the URL with the current server run so a tab from an earlier run loads fresh code.
+
+### Interface and Automation
+
 - **Light and dark** — System, Light, or Dark, applied across the window and Settings.
 - **Headless mode** — `Portside --scan` and `--projects` print tables or JSON; `--node-plan`, `--node-env`, and `--node-install` expose Node detection and installs.
 
 ## Install
 
 ```bash
-curl -fsSL https://github.com/landonring/Portside/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/landonring/Portside/releases/latest/download/install.sh \
+  | bash
 ```
 
 That is the entire installation. It installs to `/Applications` when that is writable and falls back to `~/Applications`; use `--prefix DIR` to choose another location.
@@ -124,7 +131,7 @@ xattr -dr com.apple.quarantine /Applications/Portside.app
 2. The sidebar has two sections: **Running** services and **Projects** it found. A Git repository counts as one project; Portside starts its root instead of offering a package inside it.
 3. Press ▶ beside a project to run it. Portside uses that project's own `dev` or `start` script, inside its folder.
 4. When the server binds a port it moves to **Running** with a green dot.
-5. Select anything to inspect it. A project shows its combined CPU and memory, every port it holds, and one Open button.
+5. Select anything to inspect it. A service shows its address, PID, uptime, memory, executable, and folder; a project shows combined CPU and memory, every port it holds, and one Open button.
 
 If a project needs a Node version this Mac does not have — from `.nvmrc`, `.node-version`, `package.json` (`engines.node`, `volta.node`), or its own error output — Portside asks before downloading it, then starts the server with that version. Managed versions live in Application Support and can be removed in Settings.
 
@@ -134,7 +141,7 @@ Listeners outside any detected project appear under **Background**. The filter m
 
 The window is borderless — content to the edge, traffic lights floating over the sidebar — and everything is set in a monospaced face on the system's own window surface.
 
-**Sidebar.** The Portside mark, live CPU and GPU meters for the whole Mac, a filter, then **Running** services grouped by project and a **Projects** section for folders that are startable but not running. A project with several listeners collapses to one row — its name, port count, and combined CPU and memory — and expands to the individual ports. Every project row has its own Start button. Refresh and rescan sit in the footer beside the status line.
+**Sidebar.** The Portside mark, live CPU and GPU meters for the whole Mac, a filter, then **Running** services grouped by project and a **Projects** section for folders that are startable but not running. A project with several listeners collapses to one row — its name, port count, and combined CPU and memory — and expands to the individual ports. Projects that are not running carry a Start button. Refresh and rescan sit in the footer beside the status line.
 
 <p align="center">
   <picture>
@@ -162,7 +169,7 @@ The window is borderless — content to the edge, traffic lights floating over t
 
 ## Privacy
 
-Portside keeps everything on your Mac. It has no account system, no telemetry, and no cache or database.
+Portside keeps everything on your Mac. There is no cache and no database.
 
 ```
 ~/Library/Preferences/com.landonring.portside.plist      preferences
@@ -172,12 +179,13 @@ Portside keeps everything on your Mac. It has no account system, no telemetry, a
 
 A log is created the first time you start a project and truncated on each new run, so a failed start can be read from the app or from disk. Delete the `logs` folder at any time; it is recreated on demand.
 
-**What Portside touches on the network**
+**What Portside touches**
 
-- **Health checks** — it connects to the address each service is bound to (loopback for wildcard binds, the bound address otherwise) to see whether it accepts connections and speaks HTTP, and reads GPU utilisation from IOKit.
-- **Share links** — turning one on adds a TCP listener on a random port, bound on this Mac and forwarding to the service. It exists only while sharing is on and the server is running, and is reachable only from your local network.
-- **Node downloads** — the only outbound requests go to `nodejs.org`, and only for a project that needs a Node version this Mac does not have. Portside reads the release index to choose a version (before the sheet appears), then — only if you accept — downloads the build and its published `SHASUMS256.txt` to verify it.
-- **Nothing else** — no update ping, no telemetry endpoint, no account system.
+- **Health checks (local)** — it connects to the address each service is bound to (loopback for wildcard binds, the bound address otherwise) to see whether it accepts connections and speaks HTTP.
+- **GPU (local)** — utilisation comes from IOKit; macOS does not publish GPU time per process.
+- **Share links (local network)** — turning one on adds a TCP listener on a random port, bound on this Mac and forwarding to the service. It exists only while sharing is on and the server is running, and is reachable only from your local network.
+- **Node downloads (outbound)** — the only outbound requests go to `nodejs.org`, and only for a project that needs a Node version this Mac does not have. Portside reads the release index to choose a version (before the sheet appears), then — only if you accept — downloads the build and its published `SHASUMS256.txt` to verify it.
+- **Nothing else (outbound)** — no update ping and no telemetry endpoint.
 
 ## Troubleshooting
 
