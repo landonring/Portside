@@ -30,13 +30,19 @@
 <p align="center"><sub>A running service: live CPU, memory and uptime, a Wi-Fi share link, and one Open button.</sub></p>
 
 <p align="center">
-  <img src="docs/screenshots/project-ports.png" alt="Portside showing one Website project with two ports, 5173 and 8787, collapsed into a single sidebar row and listed together in the detail pane" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/project-ports-dark.png">
+    <img src="docs/screenshots/project-ports.png" alt="Portside showing one Website project with two ports, 5173 and 8787, collapsed into a single sidebar row and listed together in the detail pane" width="100%">
+  </picture>
 </p>
 
 <p align="center"><sub>A project that opens several ports folds into one row; its pane lists every port it holds.</sub></p>
 
 <p align="center">
-  <img src="docs/screenshots/ready-to-start.png" alt="Portside showing the Skyward project ready to start, its ./start.sh command, and the Start server button" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/ready-to-start-dark.png">
+    <img src="docs/screenshots/ready-to-start.png" alt="Portside showing the Skyward project ready to start, its ./start.sh command, and the Start server button" width="100%">
+  </picture>
 </p>
 
 <p align="center"><sub>Projects that are not running yet show the exact command Portside will run.</sub></p>
