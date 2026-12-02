@@ -17,11 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="#install"><strong>Install</strong></a> ·
-  <a href="#features">Features</a> ·
-  <a href="#interface-tour">Interface Tour</a> ·
-  <a href="#troubleshooting">Troubleshooting</a> ·
-  <a href="#building-from-source">Build</a>
+  <sub><a href="#install">Install</a> · <a href="#features">Features</a> · <a href="#interface-tour">Interface Tour</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="#building-from-source">Build</a></sub>
 </p>
 
 <p align="center">
@@ -100,10 +96,12 @@ Re-run the same command to update. It downloads the current release, verifies it
 
 ```bash
 # uninstall
-curl -fsSL https://github.com/landonring/Portside/releases/latest/download/install.sh | bash -s -- --uninstall
+curl -fsSL https://github.com/landonring/Portside/releases/latest/download/install.sh \
+  | bash -s -- --uninstall
 
 # uninstall and remove preferences
-curl -fsSL https://github.com/landonring/Portside/releases/latest/download/install.sh | bash -s -- --purge
+curl -fsSL https://github.com/landonring/Portside/releases/latest/download/install.sh \
+  | bash -s -- --purge
 ```
 
 Dragging the app to the Trash works too, but leaves its preferences file behind.
@@ -174,9 +172,12 @@ Portside keeps everything on your Mac. It has no account system, no telemetry, a
 
 A log is created the first time you start a project and truncated on each new run, so a failed start can be read from the app or from disk. Delete the `logs` folder at any time; it is recreated on demand.
 
-**Network boundary.** The app connects to the address each service is bound to — loopback for wildcard binds, the bound address otherwise — to check whether it accepts connections and speaks HTTP, and reads GPU utilisation from IOKit. A share link adds an opt-in TCP listener on a random port, bound on this Mac and forwarding to the service; it exists only while sharing is on and the server is running, and it is reachable only from your local network.
+**What Portside touches on the network**
 
-The only outbound requests Portside makes are to `nodejs.org`, and only for a project that needs a Node version this Mac does not have: it reads the release index to work out which version to offer (before the sheet appears), then — only if you accept — downloads the build and its published `SHASUMS256.txt` to verify it. There is no update ping and no telemetry endpoint.
+- **Health checks** — it connects to the address each service is bound to (loopback for wildcard binds, the bound address otherwise) to see whether it accepts connections and speaks HTTP, and reads GPU utilisation from IOKit.
+- **Share links** — turning one on adds a TCP listener on a random port, bound on this Mac and forwarding to the service. It exists only while sharing is on and the server is running, and is reachable only from your local network.
+- **Node downloads** — the only outbound requests go to `nodejs.org`, and only for a project that needs a Node version this Mac does not have. Portside reads the release index to choose a version (before the sheet appears), then — only if you accept — downloads the build and its published `SHASUMS256.txt` to verify it.
+- **Nothing else** — no update ping, no telemetry endpoint, no account system.
 
 ## Troubleshooting
 
