@@ -44,38 +44,6 @@ The mapping comes from the kernel through `libproc`, not from parsing `lsof`, so
 - No telemetry, analytics, or accounts.
 - No special permissions: no Accessibility, Screen Recording, or Full Disk Access.
 
-## Features
-
-### Find
-
-- **Project attribution** — a socket resolves to the repository it was launched from, not just to `node`. A Git repository is one project: internal packages are not listed separately.
-- **Framework detection** — Next.js, Nuxt, Vite, Astro, Svelte, React, Expo, Node, Deno, Rust, Python, Go, Ruby, Swift, Java, PHP.
-- **Live health** — a TCP connect plus an HTTP `HEAD` on every refresh: responding, not accepting, or unreachable.
-- **Filtering** — search by project, port, process, or path. System daemons are hidden by default.
-
-### Run
-
-- **One-click start** — runs each project's own `dev` or `start` script and logs the output. A repository can name its own entry point with an executable `run.sh`, `start.sh`, `dev.sh`, or `serve.sh`.
-- **Your shell's PATH** — servers run through your login shell, so bun, pnpm, and nvm's node are found. A lock file only selects a package manager that is installed.
-- **Node on demand** — when a project needs a version this Mac lacks, Portside asks before downloading the official build, verifies its SHA-256, and runs that project with it. The system Node is never changed.
-- **One-click stop** — SIGTERM, then SIGKILL after two seconds. Confirmed first, and guarded against init and Portside itself.
-
-### Monitor
-
-- **Live CPU and GPU** — per-project CPU sampled every second with a sparkline, plus a whole-Mac GPU meter. macOS does not publish GPU time per process.
-- **Memory and uptime** — resident footprint (what Activity Monitor calls Memory) and how long the process has been up.
-- **One row per project** — a project that opens a dozen sockets folds into one row with combined CPU and memory. Open it to see every port it holds.
-
-### Share and Open
-
-- **Share links** — a random link and QR code for any running service, proxied so servers bound to `127.0.0.1` still work on a phone.
-- **Open and copy** — open in your browser of choice, copy the URL, or reveal the folder. Open marks the URL with the current server run so a tab from an earlier run loads fresh code.
-
-### Interface and Automation
-
-- **Light and dark** — System, Light, or Dark, applied across the window and Settings.
-- **Headless mode** — `Portside --scan` and `--projects` print tables or JSON; `--node-plan`, `--node-env`, and `--node-install` expose Node detection and installs.
-
 ## Install
 
 ```bash
@@ -125,10 +93,42 @@ xattr -dr com.apple.quarantine /Applications/Portside.app
 ```
 </details>
 
+## Features
+
+### Find
+
+- **Project attribution** — a socket resolves to the repository it was launched from, not just to `node`. A Git repository found while scanning is one project: internal packages are not listed separately.
+- **Framework detection** — Next.js, Nuxt, Vite, Astro, Svelte, React, Expo, Node, Deno, Rust, Python, Go, Ruby, Swift, Java, PHP.
+- **Live health** — a TCP connect plus an HTTP `HEAD` on every refresh: responding, not accepting, or unreachable.
+- **Filtering** — search by project, port, process, or path. System daemons are hidden by default.
+
+### Run
+
+- **One-click start** — runs each project's own `dev` or `start` script and logs the output. A repository can name its own entry point with an executable `run.sh`, `start.sh`, `dev.sh`, or `serve.sh`.
+- **Your shell's PATH** — servers run through your login shell, so bun, pnpm, and nvm's node are found. A lock file only selects a package manager that is installed.
+- **Node on demand** — when a project needs a version this Mac lacks, Portside asks before downloading the official build, verifies its SHA-256, and runs that project with it. The system Node is never changed.
+- **One-click stop** — SIGTERM, then SIGKILL after two seconds. Confirmed first, and guarded against init and Portside itself.
+
+### Monitor
+
+- **Live CPU and GPU** — per-project CPU sampled every second with a sparkline, plus a whole-Mac GPU meter. macOS does not publish GPU time per process.
+- **Memory and uptime** — resident footprint (what Activity Monitor calls Memory) and how long the process has been up.
+- **One row per project** — a project that opens a dozen sockets folds into one row with combined CPU and memory. Open it to see every port it holds.
+
+### Share and Open
+
+- **Share links** — a link on a random port and a QR code for any running service, proxied so servers bound to `127.0.0.1` still work on a phone.
+- **Open and copy** — open in your browser of choice, copy the URL, or reveal the folder. Open marks the URL with the current server run so a tab from an earlier run loads fresh code.
+
+### Appearance and Automation
+
+- **Light and dark** — System, Light, or Dark, applied across the window and Settings.
+- **Headless mode** — `Portside --scan` and `--projects` print tables or JSON; `--node-plan`, `--node-env`, and `--node-install` expose Node detection and installs.
+
 ## Getting Started
 
 1. Launch Portside. It reads listening ports immediately, then searches your usual folders for projects it can start.
-2. The sidebar has two sections: **Running** services and **Projects** it found. A Git repository counts as one project; Portside starts its root instead of offering a package inside it.
+2. The sidebar has two sections: **Running** services and **Projects** it found. A Git repository found while scanning counts as one project; Portside starts its root instead of offering a package inside it.
 3. Press ▶ beside a project to run it. Portside uses that project's own `dev` or `start` script, inside its folder.
 4. When the server binds a port it moves to **Running** with a green dot.
 5. Select anything to inspect it. A service shows its address, PID, uptime, memory, executable, and folder; a project shows combined CPU and memory, every port it holds, and one Open button.
@@ -139,7 +139,7 @@ Listeners outside any detected project appear under **Background**. The filter m
 
 ## Interface Tour
 
-The window is borderless — content to the edge, traffic lights floating over the sidebar — and everything is set in a monospaced face on the system's own window surface.
+The window is borderless — content to the edge, traffic lights floating over the sidebar — and everything is set in a monospaced face on the system's own window surface. The chrome is graphite; colour is kept for state and for the language tile on each project.
 
 **Sidebar.** The Portside mark, live CPU and GPU meters for the whole Mac, a filter, then **Running** services grouped by project and a **Projects** section for folders that are startable but not running. A project with several listeners collapses to one row — its name, port count, and combined CPU and memory — and expands to the individual ports. Projects that are not running carry a Start button. Refresh and rescan sit in the footer beside the status line.
 
@@ -177,7 +177,7 @@ Portside keeps everything on your Mac. There is no cache and no database.
 ~/Library/Application Support/Portside/node/vX.Y.Z/      Node versions you chose to install
 ```
 
-A log is created the first time you start a project and truncated on each new run, so a failed start can be read from the app or from disk. Delete the `logs` folder at any time; it is recreated on demand.
+A log is created the first time you start a project and truncated on each new run, so a failed start can be read from the app or from disk. Delete the `logs` folder at any time; it is recreated on demand. To reveal the preferences file: `open ~/Library/Preferences`.
 
 **What Portside touches**
 
@@ -253,7 +253,7 @@ Create a tag `vX.Y.Z` and attach exactly three assets:
 2. `Portside-X.Y.Z.zip`
 3. `SHA256SUMS`
 
-The README badges point at `/releases/latest`, so they keep working across versions.
+The download badge points at `/releases/latest`, so it keeps working across versions.
 
 <details>
 <summary><strong>Project structure</strong></summary>
