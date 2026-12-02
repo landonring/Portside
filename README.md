@@ -40,8 +40,8 @@ Portside answers that in one window — and starts the services you have not lau
 The mapping comes from the kernel through `libproc`, not from parsing `lsof`, so a refresh costs milliseconds rather than a subprocess.
 
 - No external dependencies — no Homebrew, Sparkle, or helper binaries.
-- A 2.4 MB download, universal for Apple silicon and Intel.
-- No telemetry, analytics, or accounts.
+- About 2.4 MB, universal for Apple silicon and Intel.
+- Everything runs locally — no backend service, no telemetry, analytics, or accounts.
 - No special permissions: no Accessibility, Screen Recording, or Full Disk Access.
 
 ## Install
@@ -128,7 +128,7 @@ xattr -dr com.apple.quarantine /Applications/Portside.app
 ## Getting Started
 
 1. Launch Portside. It reads listening ports immediately, then searches your usual folders for projects it can start.
-2. The sidebar has two sections: **Running** services and **Projects** it found. A Git repository found while scanning counts as one project; Portside starts its root instead of offering a package inside it.
+2. The sidebar has two sections: **Running** services and **Projects** it found. A Git repository found while scanning counts as one project; Portside starts its root when it has a supported command, instead of offering a package inside it.
 3. Press ▶ beside a project to run it. Portside uses that project's own `dev` or `start` script, inside its folder.
 4. When the server binds a port it moves to **Running** with a green dot.
 5. Select anything to inspect it. A service shows its address, PID, uptime, memory, executable, and folder; a project shows combined CPU and memory, every port it holds, and one Open button.
