@@ -1,0 +1,22 @@
+# Build output
+.build/
+.build-arm64/
+.build-x86_64/
+.audit-build/
+.swiftpm/
+dist/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Xcode
+*.xcuserstate
+xcuserdata/
+
+# Local tooling data
+.freebuff/
+.cloud-attachments/
+
+# Logs
+*.log
